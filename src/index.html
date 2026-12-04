@@ -1677,12 +1677,23 @@ const formatSeconds = (tz) => new Intl.DateTimeFormat('en-GB', {
   timeZone: tz, second: '2-digit', hour12: false
 }).format(new Date()).padStart(2, '0');
 
+/* Day and month follow the viewer's own locale order:
+   en-GB shows "FRI 04/12", en-US shows "FRI 12/04".   */
+const DAY_FIRST = (() => {
+  const order = new Intl.DateTimeFormat(navigator.language || 'en-GB',
+    { month: '2-digit', day: '2-digit' }).formatToParts(new Date())
+    .map(p => p.type).filter(t => t === 'day' || t === 'month');
+  return order[0] !== 'month';
+})();
+
 const formatDate = (tz) => {
   const n = new Date();
   const opt = { timeZone: tz, weekday: 'short', month: '2-digit', day: '2-digit' };
   const parts = new Intl.DateTimeFormat('en-US', opt).formatToParts(n);
   const get = (t) => parts.find(p => p.type === t).value.toUpperCase();
-  return `${get('weekday')} ${get('month')}/${get('day')}`;
+  return DAY_FIRST
+    ? `${get('weekday')} ${get('day')}/${get('month')}`
+    : `${get('weekday')} ${get('month')}/${get('day')}`;
 };
 
 const formatLocalDateFull = (tz) => {
@@ -2897,7 +2908,11 @@ pickerSearch.addEventListener('input', (e) => {
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') closePicker();
+  if (e.key === 'Escape') {
+    // Esc closes the city picker first; a second Esc exits the app
+    if (overlay.classList.contains('open')) closePicker();
+    else if (window.screensaver) window.screensaver.quit();
+  }
   // F — Full Flip cascade (ignore when modifier keys held or overlay open)
   if ((e.key === 'f' || e.key === 'F') &&
       !e.ctrlKey && !e.metaKey && !e.altKey &&

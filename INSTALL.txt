@@ -1,7 +1,7 @@
 ────────────────────────────────────────────────
  AERO ATLAS — TERMINAL TIME SCREENSAVER
  Installation Guide
- Version 1.0
+ Version 1.1
 ────────────────────────────────────────────────
 
 
@@ -34,20 +34,14 @@ WHAT'S IN THIS DOWNLOAD
    c) Click "Open" in the dialog that appears
    You only need to do this once.
 
-4. The screensaver launches fullscreen immediately.
-   Press Esc or move your mouse to close it.
+4. Terminal Time opens fullscreen straight away.
+   Press Esc to close it.
 
-5. To set it as your system screensaver:
-   • This app runs as a standalone fullscreen screensaver app.
-   • To auto-launch it after idle time, use a free tool like:
-       – Lungo (Mac App Store, free)
-       – Alfred workflow
-       – Or simply add it to your Login Items and use
-         System Settings → Lock Screen → "Start Screen Saver after"
-         (set to your preferred idle time, then set the screensaver
-          to a system one — Terminal Time will overlay on demand)
-   • The simplest approach: press the app's icon in your Dock
-     whenever you want the clock display.
+5. Using it as a screensaver:
+   macOS only lists .saver bundles in its Screen Saver settings,
+   so Terminal Time can't be picked there directly. The easiest
+   way to use it is to open it from your Dock or Applications
+   folder whenever you want the board on screen.
 
 
 ═══════════════════════════════════════════════
@@ -61,16 +55,13 @@ WHAT'S IN THIS DOWNLOAD
 3. Once installed, find "Aero Atlas — Terminal Time" in your
    Start Menu or Desktop shortcut.
 
-4. The screensaver launches fullscreen. Press Esc or move your
-   mouse to close it.
+4. Terminal Time opens fullscreen. Press Esc to close it.
 
-5. To set as Windows screensaver:
-   a) Right-click the Desktop → Personalize
-   b) Click "Lock screen" → "Screen saver settings"
-   c) Click Browse and navigate to:
-        C:\Program Files\Aero Atlas — Terminal Time\
-      Select "Aero Atlas - Terminal Time.exe"
-   d) Set your idle timeout and click OK.
+5. Using it as a screensaver:
+   Windows only lists .scr files in "Screen saver settings", so
+   Terminal Time can't be picked there directly. The easiest way
+   to use it is to open it from the Start menu or desktop
+   shortcut whenever you want the board on screen.
 
 
 ═══════════════════════════════════════════════
@@ -81,18 +72,22 @@ CONTROLS (move mouse first to show the toolbar):
 
   • Click the settings icon to:
       – Add or remove cities (up to 10)
-      – Change the accent colour theme
-      – Toggle click sounds on/off
+      – Change the accent colour theme (9 to choose from)
+      – Pick a sound kit
+
+  • Use the bottom bar to switch 12H / 24H, mute sounds,
+    or run a Full Flip (F)
 
   • Drag city rows to reorder them
 
   • Your city (detected automatically) always appears first
 
-  • Press Esc or move mouse to exit screensaver mode
+  • Esc closes the settings panel. Press it again to exit.
 
 
 KEYBOARD SHORTCUTS:
-  Esc         — Exit screensaver
+  Esc         — Close settings, then exit
+  F           — Full Flip cascade
 
 
 ═══════════════════════════════════════════════

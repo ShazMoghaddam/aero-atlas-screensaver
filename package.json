@@ -1,7 +1,7 @@
 {
   "name": "aero-atlas-terminal-time",
   "productName": "Aero Atlas — Terminal Time",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Atmospheric split-flap world clock screensaver for macOS and Windows",
   "author": {
     "name": "Aero Atlas",
@@ -10,9 +10,15 @@
   "license": "MIT",
   "main": "main.js",
   "private": true,
+  "homepage": "https://github.com/ShazMoghaddam/aero-atlas-screensaver",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ShazMoghaddam/aero-atlas-screensaver.git"
+  },
   "scripts": {
     "start": "electron .",
     "start:screensaver": "electron . --screensaver",
+    "check": "node scripts/check.js",
     "build:mac": "electron-builder --mac --x64 --arm64",
     "build:win": "electron-builder --win --x64 --publish never",
     "build:all": "electron-builder --mac --win",
@@ -26,7 +32,7 @@
   "build": {
     "appId": "co.aeroatlas.terminaltime",
     "productName": "Aero Atlas — Terminal Time",
-    "copyright": "Copyright © 2025 Aero Atlas",
+    "copyright": "Copyright © 2026 Shaz Moghaddam",
     "directories": {
       "buildResources": "build-resources",
       "output": "dist"

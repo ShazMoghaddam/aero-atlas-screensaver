@@ -3,7 +3,7 @@
  * Electron main process
  */
 
-const { app, BrowserWindow, screen, globalShortcut, ipcMain } = require('electron');
+const { app, BrowserWindow, screen, ipcMain } = require('electron');
 const path = require('path');
 
 // ── Screensaver mode detection ──────────────────────────────────────────────
@@ -13,7 +13,7 @@ const isScreensaverMode = args.some(a =>
   ['/s', '-s', '/S', '-S', '--screensaver'].includes(a.toLowerCase())
 );
 
-// Preview mode (Windows taskbar preview pane) — just show a small preview
+// Preview mode (/p): Windows Screen Saver Settings asks for a small preview
 const isPreviewMode = args.some(a => a.toLowerCase().startsWith('/p'));
 
 let windows = [];
@@ -24,8 +24,10 @@ let idleTimer = null;
 // ── App lifecycle ────────────────────────────────────────────────────────────
 app.whenReady().then(() => {
   if (isPreviewMode) {
-    // Tiny preview — do nothing meaningful
-    createPreviewWindow();
+    // Windows asks for a preview inside its Screen Saver Settings box.
+    // We can't draw into that box, so exit quietly instead of popping
+    // a stray window on top of the settings dialog.
+    app.quit();
     return;
   }
 
@@ -42,13 +44,9 @@ app.whenReady().then(() => {
     createScreensaverWindow(screen.getPrimaryDisplay(), true);
     startMouseWatcher();
   }
-
-  // Block all keyboard shortcuts from leaking through
-  globalShortcut.register('Escape', quitScreensaver);
 });
 
 app.on('will-quit', () => {
-  globalShortcut.unregisterAll();
   if (mouseCheckInterval) clearInterval(mouseCheckInterval);
   if (idleTimer) clearTimeout(idleTimer);
 });
@@ -95,25 +93,19 @@ function createScreensaverWindow(display, isPrimary) {
   // Prevent right-click context menus in screensaver mode
   win.webContents.on('context-menu', (e) => e.preventDefault());
 
+  // Screensaver mode: any key press exits, like a system screensaver.
+  // Manual mode: keys go to the page (Esc closes settings, then the app;
+  // F runs the full flip). This replaces a global Esc shortcut, which
+  // grabbed Esc system-wide and stopped Esc from closing the settings panel.
+  win.webContents.on('before-input-event', (e, input) => {
+    if (isScreensaverMode && input.type === 'keyDown') {
+      e.preventDefault();
+      quitScreensaver();
+    }
+  });
+
   windows.push(win);
   return win;
-}
-
-function createPreviewWindow() {
-  const win = new BrowserWindow({
-    width: 320,
-    height: 240,
-    frame: false,
-    show: false,
-    backgroundColor: '#080808',
-    webPreferences: {
-      nodeIntegration: false,
-      contextIsolation: true,
-    },
-  });
-  win.loadFile(path.join(__dirname, 'src', 'index.html'));
-  win.once('ready-to-show', () => win.show());
-  windows.push(win);
 }
 
 // ── Screensaver exit logic ───────────────────────────────────────────────────
